@@ -1,9 +1,30 @@
 <!DOCTYPE html>
-<html lang="ro" class="scroll-smooth" data-theme-seed="violet">
+<html lang="ro" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghid Complet Multimedia (2026–2027) — Material Design 3 • FJSC UB</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ghid Multimedia</title>
+    <meta name="description" content="Ghid Multimedia: cursuri, teme de seminar, glosar și simulare grilă.">
+
+    <!-- Aplicație instalabilă (PWA) -->
+    <meta id="themeColorMeta" name="theme-color" content="#F8F9FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Multimedia">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Tema aplicată înainte de randare (fără flash light → dark) -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('m3_multimedia_theme_2026');
+            var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.classList.toggle('dark', dark);
+            document.getElementById('themeColorMeta').setAttribute('content', dark ? '#111318' : '#F8F9FF');
+        })();
+    </script>
 
     <!-- Google Fonts: Roboto, Plus Jakarta Sans & Material Symbols Outlined -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,115 +49,11 @@
 
     <style>
         /* ============================================================
-           MATERIAL DESIGN 3 (M3) — COLOR TOKENS & DYNAMIC SEEDS
+           MATERIAL DESIGN 3 (M3) — COLOR TOKENS (TEMA ALBASTRĂ)
            ============================================================ */
 
-        /* 1. VIOLET / INDIGO M3 (Default) */
-        :root, [data-theme-seed="violet"] {
-            --md-sys-color-primary: #5B50A3;
-            --md-sys-color-on-primary: #FFFFFF;
-            --md-sys-color-primary-container: #E4DFFF;
-            --md-sys-color-on-primary-container: #170860;
-            --md-sys-color-secondary: #5E5B71;
-            --md-sys-color-secondary-container: #E4DFF9;
-            --md-sys-color-on-secondary-container: #1B192C;
-            --md-sys-color-tertiary: #7A5367;
-            --md-sys-color-tertiary-container: #FFD8EA;
-            --md-sys-color-on-tertiary-container: #2F1123;
-            --md-sys-color-surface: #FCF8FF;
-            --md-sys-color-surface-container-lowest: #FFFFFF;
-            --md-sys-color-surface-container-low: #F6F2FA;
-            --md-sys-color-surface-container: #F0ECF4;
-            --md-sys-color-surface-container-high: #EAE6EF;
-            --md-sys-color-surface-container-highest: #E4E1E9;
-            --md-sys-color-on-surface: #1C1B20;
-            --md-sys-color-on-surface-variant: #47464F;
-            --md-sys-color-outline: #787680;
-            --md-sys-color-outline-variant: #C8C5D0;
-            --md-sys-color-error: #BA1A1A;
-            --md-sys-color-error-container: #FFDAD6;
-            --md-sys-color-on-error-container: #410002;
-        }
-        .dark[data-theme-seed="violet"] {
-            --md-sys-color-primary: #C6BFFF;
-            --md-sys-color-on-primary: #2D2072;
-            --md-sys-color-primary-container: #433889;
-            --md-sys-color-on-primary-container: #E4DFFF;
-            --md-sys-color-secondary: #C8C3DC;
-            --md-sys-color-secondary-container: #464459;
-            --md-sys-color-on-secondary-container: #E4DFF9;
-            --md-sys-color-tertiary: #EBB8D0;
-            --md-sys-color-tertiary-container: #603B4F;
-            --md-sys-color-on-tertiary-container: #FFD8EA;
-            --md-sys-color-surface: #131318;
-            --md-sys-color-surface-container-lowest: #0E0E13;
-            --md-sys-color-surface-container-low: #1C1B20;
-            --md-sys-color-surface-container: #201F25;
-            --md-sys-color-surface-container-high: #2A292F;
-            --md-sys-color-surface-container-highest: #35343A;
-            --md-sys-color-on-surface: #E5E1E9;
-            --md-sys-color-on-surface-variant: #C8C5D0;
-            --md-sys-color-outline: #928F9A;
-            --md-sys-color-outline-variant: #47464F;
-            --md-sys-color-error: #FFB4AB;
-            --md-sys-color-error-container: #93000A;
-            --md-sys-color-on-error-container: #FFDAD6;
-        }
-
-        /* 2. TEAL / SMARALD M3 */
-        [data-theme-seed="teal"] {
-            --md-sys-color-primary: #006A60;
-            --md-sys-color-on-primary: #FFFFFF;
-            --md-sys-color-primary-container: #9EF2E4;
-            --md-sys-color-on-primary-container: #00201C;
-            --md-sys-color-secondary: #4A635F;
-            --md-sys-color-secondary-container: #CCE8E2;
-            --md-sys-color-on-secondary-container: #05201C;
-            --md-sys-color-tertiary: #456179;
-            --md-sys-color-tertiary-container: #CCE5FF;
-            --md-sys-color-on-tertiary-container: #001E31;
-            --md-sys-color-surface: #F4FBF8;
-            --md-sys-color-surface-container-lowest: #FFFFFF;
-            --md-sys-color-surface-container-low: #EFF5F2;
-            --md-sys-color-surface-container: #E9EFED;
-            --md-sys-color-surface-container-high: #E3EAE7;
-            --md-sys-color-surface-container-highest: #DDE4E1;
-            --md-sys-color-on-surface: #161D1C;
-            --md-sys-color-on-surface-variant: #3F4947;
-            --md-sys-color-outline: #6F7977;
-            --md-sys-color-outline-variant: #BEC9C6;
-            --md-sys-color-error: #BA1A1A;
-            --md-sys-color-error-container: #FFDAD6;
-            --md-sys-color-on-error-container: #410002;
-        }
-        .dark[data-theme-seed="teal"] {
-            --md-sys-color-primary: #82D5C8;
-            --md-sys-color-on-primary: #003731;
-            --md-sys-color-primary-container: #005048;
-            --md-sys-color-on-primary-container: #9EF2E4;
-            --md-sys-color-secondary: #B1CCC6;
-            --md-sys-color-secondary-container: #334B47;
-            --md-sys-color-on-secondary-container: #CCE8E2;
-            --md-sys-color-tertiary: #ADC9E5;
-            --md-sys-color-tertiary-container: #2D4960;
-            --md-sys-color-on-tertiary-container: #CCE5FF;
-            --md-sys-color-surface: #0E1513;
-            --md-sys-color-surface-container-lowest: #090F0E;
-            --md-sys-color-surface-container-low: #161D1C;
-            --md-sys-color-surface-container: #1A2120;
-            --md-sys-color-surface-container-high: #252B2A;
-            --md-sys-color-surface-container-highest: #303635;
-            --md-sys-color-on-surface: #DDE4E1;
-            --md-sys-color-on-surface-variant: #BEC9C6;
-            --md-sys-color-outline: #899390;
-            --md-sys-color-outline-variant: #3F4947;
-            --md-sys-color-error: #FFB4AB;
-            --md-sys-color-error-container: #93000A;
-            --md-sys-color-on-error-container: #FFDAD6;
-        }
-
-        /* 3. ALBASTRU OCEAN M3 */
-        [data-theme-seed="ocean"] {
+        /* TEMA ALBASTRĂ M3 (light) */
+        :root {
             --md-sys-color-primary: #1B60A5;
             --md-sys-color-on-primary: #FFFFFF;
             --md-sys-color-primary-container: #D3E4FF;
@@ -158,10 +75,12 @@
             --md-sys-color-outline: #73777F;
             --md-sys-color-outline-variant: #C3C6CF;
             --md-sys-color-error: #BA1A1A;
+            --md-sys-color-on-error: #FFFFFF;
             --md-sys-color-error-container: #FFDAD6;
             --md-sys-color-on-error-container: #410002;
         }
-        .dark[data-theme-seed="ocean"] {
+        html.dark {
+            --md-sys-color-on-error: #690005;
             --md-sys-color-primary: #A2C9FF;
             --md-sys-color-on-primary: #00315C;
             --md-sys-color-primary-container: #004882;
@@ -187,57 +106,6 @@
             --md-sys-color-on-error-container: #FFDAD6;
         }
 
-        /* 4. TERACOTĂ CALDĂ M3 */
-        [data-theme-seed="terracotta"] {
-            --md-sys-color-primary: #9A4523;
-            --md-sys-color-on-primary: #FFFFFF;
-            --md-sys-color-primary-container: #FFDBCE;
-            --md-sys-color-on-primary-container: #380D00;
-            --md-sys-color-secondary: #77574B;
-            --md-sys-color-secondary-container: #FFDBCE;
-            --md-sys-color-on-secondary-container: #2C160D;
-            --md-sys-color-tertiary: #6A5E2F;
-            --md-sys-color-tertiary-container: #F4E2A7;
-            --md-sys-color-on-tertiary-container: #221B00;
-            --md-sys-color-surface: #FFF8F6;
-            --md-sys-color-surface-container-lowest: #FFFFFF;
-            --md-sys-color-surface-container-low: #FEF1EC;
-            --md-sys-color-surface-container: #F8EBE7;
-            --md-sys-color-surface-container-high: #F2E5E1;
-            --md-sys-color-surface-container-highest: #EDE0DC;
-            --md-sys-color-on-surface: #231916;
-            --md-sys-color-on-surface-variant: #53433E;
-            --md-sys-color-outline: #85736D;
-            --md-sys-color-outline-variant: #D8C2BB;
-            --md-sys-color-error: #BA1A1A;
-            --md-sys-color-error-container: #FFDAD6;
-            --md-sys-color-on-error-container: #410002;
-        }
-        .dark[data-theme-seed="terracotta"] {
-            --md-sys-color-primary: #FFB59A;
-            --md-sys-color-on-primary: #5B1B00;
-            --md-sys-color-primary-container: #7C2E0E;
-            --md-sys-color-on-primary-container: #FFDBCE;
-            --md-sys-color-secondary: #E7BDB0;
-            --md-sys-color-secondary-container: #5D4035;
-            --md-sys-color-on-secondary-container: #FFDBCE;
-            --md-sys-color-tertiary: #D7C68D;
-            --md-sys-color-tertiary-container: #51461A;
-            --md-sys-color-on-tertiary-container: #F4E2A7;
-            --md-sys-color-surface: #1A110F;
-            --md-sys-color-surface-container-lowest: #140C0A;
-            --md-sys-color-surface-container-low: #231916;
-            --md-sys-color-surface-container: #271D1A;
-            --md-sys-color-surface-container-high: #322824;
-            --md-sys-color-surface-container-highest: #3D322F;
-            --md-sys-color-on-surface: #F0DFDA;
-            --md-sys-color-on-surface-variant: #D8C2BB;
-            --md-sys-color-outline: #A08D86;
-            --md-sys-color-outline-variant: #53433E;
-            --md-sys-color-error: #FFB4AB;
-            --md-sys-color-error-container: #93000A;
-            --md-sys-color-on-error-container: #FFDAD6;
-        }
 
         /* ============================================================
            M3 BASE STYLES & COMPONENTS
@@ -383,7 +251,83 @@
         details > summary::-webkit-details-marker { display: none; }
         details[open] summary .chevron-icon { transform: rotate(180deg); }
 
-        .chapter-card { scroll-margin-top: 6.5rem; }
+        .chapter-card { scroll-margin-top: 8.5rem; }
+
+        /* ============================================================
+           MOBILE / APP-LIKE (M3: Navigation Bar, touch targets, safe areas)
+           ============================================================ */
+        html { -webkit-text-size-adjust: 100%; }
+        body { -webkit-tap-highlight-color: transparent; overflow-wrap: break-word; }
+        button, a, summary { touch-action: manipulation; }
+        :focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+        input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+        /* State layer la apăsare (feedback tactil M3) */
+        .m3-btn-filled:active, .m3-btn-tonal:active, .m3-btn-outlined:active,
+        .m3-filter-chip:active, .m3-assist-chip:active, .m3-nav-item:active,
+        .yt-chip:active, .quiz-option:active { filter: brightness(0.9); }
+
+        /* M3 Navigation Bar (jos, doar pe mobil / tabletă) */
+        .m3-navbar {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+            display: flex;
+            padding-bottom: env(safe-area-inset-bottom);
+            background-color: var(--md-sys-color-surface-container);
+            box-shadow: 0 -1px 0 var(--md-sys-color-outline-variant);
+        }
+        .m3-navbar-item {
+            flex: 1; min-width: 0; height: 80px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.4px;
+        }
+        .m3-navbar-indicator {
+            position: relative;
+            width: 64px; height: 32px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            transition: background-color 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .m3-navbar-item:active .m3-navbar-indicator { background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+        .m3-navbar-item.active { color: var(--md-sys-color-on-surface); font-weight: 700; }
+        .m3-navbar-item.active .m3-navbar-indicator {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+        .m3-navbar-item.active .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+        .m3-navbar-label { max-width: 100%; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .m3-badge {
+            position: absolute; top: -2px; left: calc(50% + 6px);
+            min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 500; line-height: 16px;
+            background-color: var(--md-sys-color-error); color: var(--md-sys-color-on-error);
+        }
+
+        /* Top app bar respectă notch-ul */
+        .app-header { padding-top: env(safe-area-inset-top); }
+
+        @media (max-width: 1023px) {
+            .chapter-card { scroll-margin-top: 5.5rem; }
+            .app-main { padding-bottom: calc(80px + 32px + env(safe-area-inset-bottom)) !important; }
+            #fabScrollTop { right: 16px !important; bottom: calc(80px + 16px + env(safe-area-inset-bottom)) !important; }
+            #sidebar { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+        }
+        @media (min-width: 1024px) {
+            .m3-navbar { display: none; }
+        }
+
+        /* Ținte de atingere ≥ 40–48dp pe ecrane tactile */
+        @media (pointer: coarse) {
+            .m3-btn-filled, .m3-btn-tonal, .m3-btn-outlined,
+            .m3-filter-chip, .m3-assist-chip, .yt-chip, .touch-target { min-height: 40px; }
+            .m3-nav-item, details > summary { min-height: 48px; }
+            .touch-target { display: inline-flex; align-items: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+        }
 
         /* Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -395,7 +339,7 @@
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
     <!-- Overlay Mobil pentru Navigation Drawer -->
-    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-40 hidden lg:hidden transition-opacity"></div>
+    <div id="mobileOverlay" class="fixed inset-0 z-40 hidden lg:hidden" style="background-color: rgb(0 0 0 / 0.32);"></div>
 
     <!-- ============================================================
          LAYOUT PRINCIPAL (NAVIGATION DRAWER + CONȚINUT)
@@ -403,7 +347,7 @@
     <div class="flex flex-1 min-h-screen max-w-[1680px] w-full mx-auto">
 
         <!-- M3 NAVIGATION DRAWER (Desktop Fix + Mobil Retractabil) -->
-        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-80 m3-surface-low border-r border-[var(--md-sys-color-outline-variant)] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+        <aside id="sidebar" aria-label="Cuprins" class="fixed lg:sticky top-0 left-0 z-50 h-[100dvh] w-80 max-w-[85vw] m3-surface-low border-r border-[var(--md-sys-color-outline-variant)] rounded-r-2xl lg:rounded-none shadow-2xl lg:shadow-none flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
 
             <!-- Brand Header -->
             <div class="px-5 pt-5 pb-4 flex items-center justify-between">
@@ -413,7 +357,6 @@
                     </div>
                     <div>
                         <h1 class="font-display font-bold text-base leading-tight" style="color: var(--md-sys-color-on-surface);">Ghid Multimedia</h1>
-                        <span class="text-xs font-medium" style="color: var(--md-sys-color-primary);">FJSC Publicitate • UB 2026–2027</span>
                     </div>
                 </div>
                 <button id="closeSidebarBtn" aria-label="Închide meniul" class="lg:hidden p-2 rounded-full hover:bg-[var(--md-sys-color-surface-container-high)] transition">
@@ -435,7 +378,7 @@
                 </div>
                 <div class="flex items-center justify-between mt-2 text-[11px]" style="color: var(--md-sys-color-on-surface-variant);">
                     <span id="progressPercent">0% completat</span>
-                    <button id="resetProgressBtn" class="hover:underline font-medium" style="color: var(--md-sys-color-error);">Resetează</button>
+                    <button id="resetProgressBtn" class="touch-target -mr-2 px-2 rounded-full hover:underline font-medium" style="color: var(--md-sys-color-error);">Resetează</button>
                 </div>
             </div>
 
@@ -443,7 +386,7 @@
             <div class="px-5 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider" style="color: var(--md-sys-color-on-surface-variant);">
                 Cuprins Cursuri (C00–C13)
             </div>
-            <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 pb-4 space-y-0.5">
+            <nav id="sidebarNav" class="flex-1 overflow-y-auto overscroll-contain px-3 pb-4 space-y-0.5">
                 <!-- Populat dinamic -->
             </nav>
 
@@ -463,11 +406,11 @@
         <div class="flex-1 flex flex-col min-w-0">
 
             <!-- M3 TOP APP BAR -->
-            <header class="sticky top-0 z-30 border-b border-[var(--md-sys-color-outline-variant)] backdrop-blur-md" style="background-color: color-mix(in srgb, var(--md-sys-color-surface) 92%, transparent);">
+            <header class="app-header sticky top-0 z-30 border-b border-[var(--md-sys-color-outline-variant)] backdrop-blur-md" style="background-color: color-mix(in srgb, var(--md-sys-color-surface) 92%, transparent);">
                 <div class="px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
 
                     <!-- Stânga: Meniu Mobil + Căutare M3 Pill -->
-                    <div class="flex items-center gap-2.5 flex-1 min-w-[220px] max-w-xl">
+                    <div class="flex items-center gap-1.5 sm:gap-2.5 flex-1 min-w-0 max-w-xl">
                         <button id="openSidebarBtn" aria-label="Deschide meniul" class="lg:hidden p-2.5 rounded-full hover:bg-[var(--md-sys-color-surface-container-high)] transition flex-shrink-0">
                             <span class="material-symbols-outlined">menu</span>
                         </button>
@@ -475,41 +418,18 @@
                         <!-- M3 Search Bar Pill (28px radius) -->
                         <div class="relative flex-1">
                             <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-xl pointer-events-none" style="color: var(--md-sys-color-on-surface-variant);">search</span>
-                            <input type="text" id="globalSearchInput"
-                                placeholder="Caută în Cursuri, Teme sau Glosar (ex: DPI, PNG24, GEO, Cinemagraph)..."
-                                class="w-full pl-11 pr-10 py-2.5 text-sm rounded-[28px] m3-surface-high border border-transparent focus:border-[var(--md-sys-color-primary)] focus:outline-none transition"
+                            <input type="search" id="globalSearchInput" enterkeyhint="search" autocomplete="off" aria-label="Caută în cursuri, teme și glosar"
+                                placeholder="Caută în ghid..."
+                                class="w-full h-12 lg:h-11 pl-11 pr-11 text-base lg:text-sm rounded-[28px] m3-surface-high border border-transparent focus:border-[var(--md-sys-color-primary)] focus:outline-none transition"
                                 style="color: var(--md-sys-color-on-surface);">
-                            <button id="clearSearchBtn" aria-label="Șterge căutarea" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-[var(--md-sys-color-surface-container-highest)] transition">
+                            <button id="clearSearchBtn" aria-label="Șterge căutarea" class="hidden absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full hover:bg-[var(--md-sys-color-surface-container-highest)] transition">
                                 <span class="material-symbols-outlined text-lg">close</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Dreapta: Selector Paletă Material You + Light/Dark Mode -->
+                    <!-- Dreapta: Light/Dark Mode -->
                     <div class="flex items-center gap-2">
-                        <!-- Selector Paletă Dynamic Color -->
-                        <div class="relative" id="paletteWrapper">
-                            <button id="paletteToggleBtn" title="Temă Material You" class="flex items-center gap-1.5 px-3 py-2 rounded-full m3-surface-high hover:brightness-95 transition text-xs font-medium">
-                                <span class="material-symbols-outlined text-lg" style="color: var(--md-sys-color-primary);">palette</span>
-                                <span class="hidden sm:inline">Material You</span>
-                            </button>
-                            <div id="paletteMenu" class="hidden absolute right-0 mt-2 w-52 p-2 rounded-2xl m3-card-elevated z-50 space-y-1">
-                                <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider" style="color: var(--md-sys-color-on-surface-variant);">Paletă M3</div>
-                                <button onclick="setThemeSeed('violet')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium hover:bg-[var(--md-sys-color-surface-container-high)] transition">
-                                    <span class="w-4 h-4 rounded-full bg-[#5B50A3] ring-2 ring-[#E4DFFF]"></span> Violet / Indigo M3
-                                </button>
-                                <button onclick="setThemeSeed('teal')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium hover:bg-[var(--md-sys-color-surface-container-high)] transition">
-                                    <span class="w-4 h-4 rounded-full bg-[#006A60] ring-2 ring-[#9EF2E4]"></span> Teal / Smarald
-                                </button>
-                                <button onclick="setThemeSeed('ocean')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium hover:bg-[var(--md-sys-color-surface-container-high)] transition">
-                                    <span class="w-4 h-4 rounded-full bg-[#1B60A5] ring-2 ring-[#D3E4FF]"></span> Albastru Ocean
-                                </button>
-                                <button onclick="setThemeSeed('terracotta')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium hover:bg-[var(--md-sys-color-surface-container-high)] transition">
-                                    <span class="w-4 h-4 rounded-full bg-[#9A4523] ring-2 ring-[#FFDBCE]"></span> Teracotă Caldă
-                                </button>
-                            </div>
-                        </div>
-
                         <!-- Toggle Light / Dark -->
                         <button id="themeToggleBtn" aria-label="Comută Light/Dark Mode" class="p-2.5 rounded-full m3-surface-high hover:brightness-95 transition flex items-center justify-center">
                             <span id="themeIcon" class="material-symbols-outlined text-xl">dark_mode</span>
@@ -518,22 +438,22 @@
                 </div>
 
                 <!-- M3 PRIMARY / SEGMENTED TABS (4 Secțiuni) -->
-                <div class="px-4 sm:px-6 lg:px-8 pb-3 overflow-x-auto">
+                <div class="hidden lg:block px-4 sm:px-6 lg:px-8 pb-3 overflow-x-auto">
                     <div class="inline-flex items-center gap-1.5 p-1 rounded-full m3-surface border border-[var(--md-sys-color-outline-variant)]">
-                        <button id="tabBtn-courses" onclick="switchTab('courses')" class="m3-tab active flex items-center gap-2 px-4 py-2 text-xs sm:text-sm whitespace-nowrap">
+                        <button id="tabBtn-courses" onclick="switchTab('courses')" class="m3-tab active flex items-center gap-2 px-4 py-2 text-sm whitespace-nowrap">
                             <span class="material-symbols-outlined text-lg">menu_book</span>
                             <span>Cursuri (C00–C13)</span>
                         </button>
-                        <button id="tabBtn-tasks" onclick="switchTab('tasks')" class="m3-tab flex items-center gap-2 px-4 py-2 text-xs sm:text-sm whitespace-nowrap">
+                        <button id="tabBtn-tasks" onclick="switchTab('tasks')" class="m3-tab flex items-center gap-2 px-4 py-2 text-sm whitespace-nowrap">
                             <span class="material-symbols-outlined text-lg">assignment</span>
                             <span>Teme & Proiecte</span>
                             <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">12</span>
                         </button>
-                        <button id="tabBtn-glossary" onclick="switchTab('glossary')" class="m3-tab flex items-center gap-2 px-4 py-2 text-xs sm:text-sm whitespace-nowrap">
+                        <button id="tabBtn-glossary" onclick="switchTab('glossary')" class="m3-tab flex items-center gap-2 px-4 py-2 text-sm whitespace-nowrap">
                             <span class="material-symbols-outlined text-lg">dictionary</span>
                             <span>Glosar</span>
                         </button>
-                        <button id="tabBtn-quiz" onclick="switchTab('quiz')" class="m3-tab flex items-center gap-2 px-4 py-2 text-xs sm:text-sm whitespace-nowrap">
+                        <button id="tabBtn-quiz" onclick="switchTab('quiz')" class="m3-tab flex items-center gap-2 px-4 py-2 text-sm whitespace-nowrap">
                             <span class="material-symbols-outlined text-lg">quiz</span>
                             <span>Examen Grilă (20)</span>
                         </button>
@@ -542,12 +462,12 @@
             </header>
 
             <!-- CONȚINUT PRINCIPAL -->
-            <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-5xl w-full mx-auto">
+            <main class="app-main flex-1 px-4 sm:px-6 lg:px-8 py-5 lg:py-8 max-w-5xl w-full mx-auto">
 
                 <!-- Banner Căutare Activă -->
-                <div id="globalSearchBanner" class="hidden mb-5 px-4 py-3 rounded-2xl flex items-center justify-between gap-3 text-xs sm:text-sm" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
+                <div id="globalSearchBanner" class="hidden mb-5 px-4 py-3 rounded-2xl flex items-center justify-between gap-3 text-sm" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
                     <span id="globalSearchStatus" class="font-medium"></span>
-                    <button onclick="clearGlobalSearch()" class="font-bold underline">Resetează filtrul</button>
+                    <button onclick="clearGlobalSearch()" class="touch-target flex-shrink-0 px-2 -mr-2 rounded-full font-bold underline">Resetează</button>
                 </div>
 
                 <!-- ====================================================
@@ -558,18 +478,14 @@
                     <div class="rounded-[28px] p-6 sm:p-8 border border-[var(--md-sys-color-outline-variant)] relative overflow-hidden" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
                         <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
                             <div class="max-w-2xl">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background-color: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-primary);">
-                                    <span class="material-symbols-outlined text-sm">school</span>
-                                    FJSC Publicitate • Universitatea din București • 2026–2027
-                                </span>
                                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-                                    Ghid Complet Multimedia
+                                    Ghid Multimedia
                                 </h2>
                                 <p class="text-sm opacity-90 leading-relaxed">
-                                    Toate cursurile (C00–C13) organizate cronologic în Material Design 3, cu rezumate complete, explicații din bibliografia oficială, secțiuni GenAI, tabele comparative și linkuri YouTube.
+                                    Toate cursurile (C00–C13) organizate cronologic, cu rezumate complete, explicații din bibliografia oficială, secțiuni GenAI, tabele comparative și linkuri YouTube.
                                 </p>
                             </div>
-                            <button id="toggleAllDetailsBtn" class="m3-btn-filled px-5 py-2.5 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap self-start md:self-end">
+                            <button id="toggleAllDetailsBtn" class="m3-btn-filled px-5 py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap self-start md:self-end">
                                 <span id="toggleAllIcon" class="material-symbols-outlined text-lg">unfold_more</span>
                                 <span id="toggleAllText">Extinde bibliografia</span>
                             </button>
@@ -611,7 +527,7 @@
                         </div>
 
                         <!-- Reguli Evaluare -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5 text-xs sm:text-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5 text-sm">
                             <div class="p-3.5 rounded-2xl" style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 75%, transparent); color: var(--md-sys-color-on-surface);">
                                 <div class="font-bold flex items-center gap-1.5 mb-1"><span class="material-symbols-outlined text-base" style="color: var(--md-sys-color-primary);">percent</span> Ponderea Notei</div>
                                 <strong>50% Seminar / Tutorat</strong> (teme + exerciții practice) + <strong>50% Examen scris grilă</strong>.
@@ -629,7 +545,7 @@
                         <!-- M3 Linear Progress Seminar -->
                         <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                             <span id="tasksProgressPercent">0% din temele de seminar finalizate</span>
-                            <button id="resetTasksBtn" class="underline hover:opacity-80">Resetează progres seminar</button>
+                            <button id="resetTasksBtn" class="touch-target flex-shrink-0 px-2 -mr-2 rounded-full underline hover:opacity-80">Resetează</button>
                         </div>
                         <div class="m3-progress-track h-2.5 w-full" style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 65%, transparent);">
                             <div id="tasksProgressBar" class="m3-progress-bar h-full" style="width: 0%"></div>
@@ -702,11 +618,34 @@
 
                 <!-- Footer -->
                 <footer class="mt-14 pt-6 border-t border-[var(--md-sys-color-outline-variant)] text-center text-xs" style="color: var(--md-sys-color-on-surface-variant);">
-                    Ghid Complet Multimedia (2026–2027) • FJSC Publicitate, Universitatea din București • Design inspirat de Material Design 3 (m3.material.io)
+                    Ghid Multimedia
                 </footer>
             </main>
         </div>
     </div>
+
+    <!-- M3 NAVIGATION BAR (mobil / tabletă) -->
+    <nav class="m3-navbar lg:hidden" aria-label="Secțiuni">
+        <button data-nav="courses" onclick="switchTab('courses')" class="m3-navbar-item active" aria-current="page">
+            <span class="m3-navbar-indicator"><span class="material-symbols-outlined">menu_book</span></span>
+            <span class="m3-navbar-label">Cursuri</span>
+        </button>
+        <button data-nav="tasks" onclick="switchTab('tasks')" class="m3-navbar-item">
+            <span class="m3-navbar-indicator">
+                <span class="material-symbols-outlined">assignment</span>
+                <span id="navTasksBadge" class="m3-badge" aria-label="teme rămase">12</span>
+            </span>
+            <span class="m3-navbar-label">Teme</span>
+        </button>
+        <button data-nav="glossary" onclick="switchTab('glossary')" class="m3-navbar-item">
+            <span class="m3-navbar-indicator"><span class="material-symbols-outlined">dictionary</span></span>
+            <span class="m3-navbar-label">Glosar</span>
+        </button>
+        <button data-nav="quiz" onclick="switchTab('quiz')" class="m3-navbar-item">
+            <span class="m3-navbar-indicator"><span class="material-symbols-outlined">quiz</span></span>
+            <span class="m3-navbar-label">Grilă</span>
+        </button>
+    </nav>
 
     <!-- M3 FLOATING ACTION BUTTON (FAB) — Întoarcere rapidă sus -->
     <button id="fabScrollTop" aria-label="Înapoi sus"
@@ -842,7 +781,7 @@
                 extraHtml: `
                     <div class="mt-4 space-y-4">
                         <div class="overflow-x-auto rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
-                            <table class="w-full text-left text-xs sm:text-sm">
+                            <table class="w-full text-left text-sm">
                                 <thead class="m3-surface-high font-semibold">
                                     <tr>
                                         <th class="px-4 py-2.5">Format Web</th>
@@ -1301,7 +1240,7 @@
                 genai: "GenAI schimbă căutarea online (AI Overviews, Perplexity, ChatGPT Search), dând naștere disciplinei <strong>GEO</strong>. Marketerii folosesc AI pentru cercetare de cuvinte cheie și variante A/B.",
                 extraHtml: `
                     <div class="mt-4 overflow-x-auto rounded-2xl border border-[var(--md-sys-color-outline-variant)]">
-                        <table class="w-full text-left text-xs sm:text-sm">
+                        <table class="w-full text-left text-sm">
                             <thead class="m3-surface-high font-semibold">
                                 <tr><th class="px-4 py-2.5">Acronim</th><th class="px-4 py-2.5">Semnificație</th><th class="px-4 py-2.5">Obiectiv & Mecanism</th></tr>
                             </thead>
@@ -1598,7 +1537,6 @@
         const KEY_COURSES = 'm3_multimedia_courses_2026';
         const KEY_TASKS = 'm3_multimedia_tasks_2026';
         const KEY_THEME = 'm3_multimedia_theme_2026';
-        const KEY_SEED = 'm3_multimedia_seed_2026';
 
         let completedChapters = JSON.parse(localStorage.getItem(KEY_COURSES) || '[]');
         let completedTasks = JSON.parse(localStorage.getItem(KEY_TASKS) || '[]');
@@ -1609,36 +1547,26 @@
         let quizAnswers = {};
 
         // ============================================================
-        // 6. TEMĂ LIGHT/DARK & DYNAMIC COLOR SEED (MATERIAL YOU)
+        // 6. TEMĂ LIGHT/DARK
         // ============================================================
         function initTheme() {
             const savedTheme = localStorage.getItem(KEY_THEME);
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            applyThemeUI(isDark);
+        }
+
+        function applyThemeUI(isDark) {
             document.documentElement.classList.toggle('dark', isDark);
             document.getElementById('themeIcon').textContent = isDark ? 'light_mode' : 'dark_mode';
-
-            const savedSeed = localStorage.getItem(KEY_SEED) || 'violet';
-            document.documentElement.setAttribute('data-theme-seed', savedSeed);
+            document.getElementById('themeColorMeta').setAttribute('content', isDark ? '#111318' : '#F8F9FF');
         }
 
         document.getElementById('themeToggleBtn').addEventListener('click', () => {
-            const isDark = document.documentElement.classList.toggle('dark');
+            const isDark = !document.documentElement.classList.contains('dark');
             localStorage.setItem(KEY_THEME, isDark ? 'dark' : 'light');
-            document.getElementById('themeIcon').textContent = isDark ? 'light_mode' : 'dark_mode';
+            applyThemeUI(isDark);
         });
-
-        window.setThemeSeed = function(seed) {
-            document.documentElement.setAttribute('data-theme-seed', seed);
-            localStorage.setItem(KEY_SEED, seed);
-            document.getElementById('paletteMenu').classList.add('hidden');
-        };
-
-        document.getElementById('paletteToggleBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            document.getElementById('paletteMenu').classList.toggle('hidden');
-        });
-        document.addEventListener('click', () => document.getElementById('paletteMenu').classList.add('hidden'));
 
         // ============================================================
         // 7. NAVIGARE TABURI & DRAWER MOBIL
@@ -1646,18 +1574,40 @@
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('mobileOverlay');
 
-        function openSidebar() { sidebar.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); }
-        function closeSidebar() { sidebar.classList.add('-translate-x-full'); overlay.classList.add('hidden'); }
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
 
         document.getElementById('openSidebarBtn').addEventListener('click', openSidebar);
         document.getElementById('closeSidebarBtn').addEventListener('click', closeSidebar);
         overlay.addEventListener('click', closeSidebar);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+
+        // Swipe spre stânga pentru a închide drawer-ul (gest nativ de aplicație)
+        let touchStartX = null;
+        sidebar.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        sidebar.addEventListener('touchend', (e) => {
+            if (touchStartX !== null && touchStartX - e.changedTouches[0].clientX > 60) closeSidebar();
+            touchStartX = null;
+        }, { passive: true });
 
         window.switchTab = function(tabName) {
             activeTab = tabName;
             ['courses', 'tasks', 'glossary', 'quiz'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
                 document.getElementById(`tabBtn-${t}`).classList.toggle('active', t === tabName);
+            });
+            document.querySelectorAll('[data-nav]').forEach(b => {
+                const on = b.dataset.nav === tabName;
+                b.classList.toggle('active', on);
+                if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
             });
             closeSidebar();
             applyGlobalSearch();
@@ -1673,7 +1623,7 @@
                 const isDone = completedChapters.includes(ch.id);
                 return `
                     <a href="#${ch.id}" onclick="goToChapter('${ch.id}')"
-                       class="m3-nav-item flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+                       class="m3-nav-item flex items-center justify-between gap-2 px-4 py-3 text-sm">
                         <span class="truncate">${ch.shortTitle}</span>
                         ${ch.trackable ? `
                             <span class="material-symbols-outlined text-base flex-shrink-0 ${isDone ? 'filled' : ''}" style="color: ${isDone ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-outline)'};">
@@ -1736,7 +1686,7 @@
 
                         <div class="p-6 space-y-5">
                             ${ch.examAlert ? `
-                                <div class="p-4 rounded-2xl flex items-start gap-3 text-xs sm:text-sm" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+                                <div class="p-4 rounded-2xl flex items-start gap-3 text-sm" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
                                     <span class="material-symbols-outlined filled text-xl flex-shrink-0 mt-0.5">bolt</span>
                                     <div class="leading-relaxed"><strong class="uppercase tracking-wide">Atenție la examen:</strong> ${ch.examAlert}</div>
                                 </div>
@@ -1767,11 +1717,11 @@
                                     </h4>
                                     ${ch.details.map(d => `
                                         <details ${allDetailsExpanded ? 'open' : ''} class="bib-detail rounded-2xl border border-[var(--md-sys-color-outline-variant)] m3-surface overflow-hidden">
-                                            <summary class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer select-none text-xs sm:text-sm font-semibold hover:bg-[var(--md-sys-color-surface-container-high)] transition">
+                                            <summary class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer select-none text-sm font-semibold hover:bg-[var(--md-sys-color-surface-container-high)] transition">
                                                 <span>${d.title}</span>
                                                 <span class="material-symbols-outlined chevron-icon transition-transform duration-200">expand_more</span>
                                             </summary>
-                                            <div class="px-4 pb-4 pt-2 text-xs sm:text-sm leading-relaxed border-t border-[var(--md-sys-color-outline-variant)]" style="color: var(--md-sys-color-on-surface-variant);">
+                                            <div class="px-4 pb-4 pt-2 text-sm leading-relaxed border-t border-[var(--md-sys-color-outline-variant)]" style="color: var(--md-sys-color-on-surface-variant);">
                                                 ${d.body}
                                             </div>
                                         </details>
@@ -1785,7 +1735,7 @@
                                         <span class="material-symbols-outlined text-base">auto_awesome</span>
                                         3. GenAI în acest capitol
                                     </div>
-                                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">${ch.genai}</p>
+                                    <p class="text-sm leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">${ch.genai}</p>
                                 </div>
                             ` : ''}
 
@@ -1812,7 +1762,7 @@
                                     <div class="flex flex-wrap gap-2">
                                         ${ch.youtubeResources.map(yt => `
                                             <a href="${yt.url}" target="_blank" rel="noopener noreferrer"
-                                               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition hover:brightness-95"
+                                               class="yt-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition hover:brightness-95"
                                                style="background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);">
                                                 <span class="material-symbols-outlined filled text-base">play_circle</span>
                                                 <span>${yt.title}</span>
@@ -1844,7 +1794,7 @@
                 const selected = activeTaskCategory === cat.id;
                 return `
                     <button onclick="setTaskCategory('${cat.id}')"
-                        class="m3-filter-chip ${selected ? 'selected' : ''} inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm">
+                        class="m3-filter-chip ${selected ? 'selected' : ''} inline-flex items-center gap-1.5 px-3.5 py-2 text-sm">
                         ${selected ? '<span class="material-symbols-outlined text-base">check</span>' : ''}
                         <span>${cat.label}</span>
                     </button>
@@ -1900,10 +1850,10 @@
 
                         <div class="space-y-3 text-sm leading-relaxed">
                             <p><strong>Cerință:</strong> ${t.requirement}</p>
-                            <div class="p-3.5 rounded-2xl m3-surface text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl m3-surface text-sm">
                                 <strong style="color: var(--md-sys-color-primary);">Specificații tehnice (din slide-uri):</strong> ${t.specs}
                             </div>
-                            <div class="p-3.5 rounded-2xl text-xs sm:text-sm flex items-start gap-2.5" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+                            <div class="p-3.5 rounded-2xl text-sm flex items-start gap-2.5" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
                                 <span class="material-symbols-outlined text-lg flex-shrink-0">auto_awesome</span>
                                 <div><strong>Componenta GenAI:</strong> ${t.aiNote}</div>
                             </div>
@@ -1939,7 +1889,7 @@
             grid.innerHTML = items.length ? items.map(g => `
                 <div class="m3-card p-5">
                     <h3 class="font-display font-bold text-sm sm:text-base mb-1" style="color: var(--md-sys-color-primary);">${g.term}</h3>
-                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">${g.def}</p>
+                    <p class="text-sm leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">${g.def}</p>
                 </div>
             `).join('') : '<div class="col-span-2 m3-card p-10 text-center text-sm">Niciun termen găsit în glosar.</div>';
             return items.length;
@@ -1970,7 +1920,7 @@
                                 }
                                 return `
                                     <button onclick="selectQuizOption(${qIdx}, ${optIdx})" ${isAnswered ? 'disabled' : ''}
-                                        class="w-full text-left px-4 py-3 rounded-2xl border text-xs sm:text-sm transition flex items-center justify-between gap-3 hover:brightness-95"
+                                        class="quiz-option w-full min-h-[52px] text-left px-4 py-3 rounded-2xl border text-sm transition flex items-center justify-between gap-3 hover:brightness-95"
                                         style="${style}">
                                         <span>${opt}</span>
                                         ${icon}
@@ -2028,6 +1978,9 @@
             document.getElementById('tasksProgressBar').style.width = `${pctT}%`;
             document.getElementById('tasksProgressPercent').textContent = `${pctT}% din temele de seminar finalizate`;
             document.getElementById('sidebarTasksBadge').textContent = `${doneT}/${totalT}`;
+            const navBadge = document.getElementById('navTasksBadge');
+            navBadge.textContent = totalT - doneT;
+            navBadge.classList.toggle('hidden', totalT - doneT === 0);
         }
 
         window.toggleChapterProgress = function(id) {
